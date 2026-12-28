@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client; connect-src 'self' https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e2b27">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./icono-180.png">
+<link rel="icon" href="./icono-192.png">
+<title>Mis cómics</title>
+  <script type="module" crossorigin src="./assets/index-Bx9ACZKv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bmd8fGBI.css">
+</head>
+<body>
+<main id="biblioteca">
+  <header><h1>Mis cómics</h1><button id="actualizar" class="suave">Actualizar</button></header>
+  <p id="estado" role="status"></p>
+  <section id="entrar" hidden>
+    <p id="entrar-motivo"></p>
+    <button id="entrar-a">Entrar con Google</button>
+    <button id="entrar-b" class="suave" hidden>Entrar de otra forma</button>
+  </section>
+  <section id="seguir" hidden><h2>Seguir leyendo</h2><ul class="fila"></ul></section>
+  <section id="todos" hidden><h2>Todos</h2><ul class="rejilla"></ul></section>
+</main>
+
+<div id="lector" hidden>
+  <div id="hoja" tabindex="0" aria-label="Página del cómic"></div>
+  <nav id="barra" aria-label="Controles de lectura" hidden>
+    <button id="cerrar">Cerrar</button>
+    <span id="posicion"></span>
+    <button id="abrir-ajustes" class="suave">Ajustes</button>
+  </nav>
+  <div id="parada" role="alertdialog" aria-labelledby="parada-texto" hidden>
+    <p id="parada-texto"></p>
+    <button id="parada-si"></button>
+    <button id="parada-otra" class="suave"></button>
+    <button id="parada-no" class="suave">Volver a la lista</button>
+  </div>
+</div>
+
+<dialog id="ajustes" aria-labelledby="ajustes-titulo">
+  <h2 id="ajustes-titulo">Cómo quieres leer</h2>
+  <label><input type="checkbox" data-app="primero">Ver primero la página entera</label>
+  <label><input type="checkbox" data-app="contexto">Dejar tenue el resto de la página</label>
+  <label><input type="checkbox" data-app="unir">Juntar las viñetas pequeñas</label>
+  <label><input type="checkbox" data-app="quieta">No mover la página si acercarse apenas ayuda</label>
+  <h2>Solo en este cómic</h2>
+  <label><input type="checkbox" id="por-pagina">Leer por páginas enteras</label>
+  <label><input type="checkbox" id="manga">Leer de derecha a izquierda (manga)</label>
+  <label><input type="checkbox" id="pagina-mal">Esta página se ve mal: mostrarla entera</label>
+  <details>
+    <summary>Gestos</summary>
+    <p>Toca para avanzar, o el borde contrario para volver. Mantén pulsado un texto para acercarlo y toca para volver. Junta dos dedos para ver la página entera y sepáralos para ampliar. Toca arriba para ver los controles.</p>
+  </details>
+  <button data-cerrar>Listo</button>
+</dialog>
+
+<dialog id="ficha" aria-labelledby="ficha-titulo">
+  <h2 id="ficha-titulo"></h2>
+  <p id="ficha-datos"></p>
+  <progress id="ficha-avance" max="1" value="0" hidden></progress>
+  <p id="ficha-aviso" role="status"></p>
+  <button id="ficha-leer">Leer</button>
+  <button id="ficha-copia" class="suave"></button>
+  <button id="ficha-leido" class="suave"></button>
+  <button data-cerrar class="suave">Cerrar</button>
+</dialog>
+</body>
+</html>
