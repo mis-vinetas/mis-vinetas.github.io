@@ -13,12 +13,19 @@
 <link rel="apple-touch-icon" href="./icono-180.png">
 <link rel="icon" href="./icono-192.png">
 <title>Mis cómics</title>
-  <script type="module" crossorigin src="./assets/index-Bx9WiWp5.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DMLmvsG7.css">
+  <script type="module" crossorigin src="./assets/index-DJ0GWmVo.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CB6-4dJQ.css">
 </head>
 <body>
 <main id="biblioteca">
-  <header><h1>Mis cómics</h1><button id="actualizar" class="suave">Actualizar</button></header>
+  <header>
+    <h1>Mi librero</h1>
+    <button id="actualizar" class="suave">Actualizar</button>
+    <span class="salto"></span>
+    <input id="buscar" type="search" placeholder="Buscar un título" aria-label="Buscar un título" autocomplete="off">
+    <div class="par" role="group" aria-label="Cómo se ven los libros"><button data-vista="lomos">Lomos</button><button data-vista="portadas">Portadas</button></div>
+    <div class="par" role="group" aria-label="Luz"><button data-luz="dia">Día</button><button data-luz="noche">Noche</button></div>
+  </header>
   <p id="estado" role="status"></p>
   <section id="entrar" hidden>
     <p id="entrar-motivo"></p>
@@ -26,7 +33,12 @@
     <button id="entrar-b" class="suave" hidden>Entrar de otra forma</button>
   </section>
   <section id="seguir" hidden><h2>Seguir leyendo</h2><ul class="fila"></ul></section>
-  <section id="todos" hidden><h2>Todos</h2><ul class="rejilla"></ul></section>
+  <div id="estantes"></div>
+  <p id="nada" hidden>No hay ningún título con ese nombre en tu librero.</p>
+  <section id="vacio" hidden>
+    <div class="estante"><div class="tabla"></div></div>
+    <p>Tu librero está vacío. Los cómics se preparan en el PC y se guardan en tu Google Drive; al hacerlo, aparecen aquí solos.</p>
+  </section>
 </main>
 
 <div id="lector" hidden>
@@ -40,7 +52,7 @@
     <p id="parada-texto"></p>
     <button id="parada-si"></button>
     <button id="parada-otra" class="suave"></button>
-    <button id="parada-no" class="suave">Volver a la lista</button>
+    <button id="parada-no" class="suave">Volver al librero</button>
   </div>
 </div>
 
@@ -69,6 +81,15 @@
   <button id="ficha-leer">Leer</button>
   <button id="ficha-copia" class="suave"></button>
   <button id="ficha-leido" class="suave"></button>
+  <label for="ficha-seccion">Estante <select id="ficha-seccion"></select></label>
+  <form id="ficha-nueva" hidden><input id="ficha-nombre" aria-label="Nombre del estante nuevo" placeholder="Nombre del estante" maxlength="40" required><button>Crear</button></form>
+  <button data-cerrar class="suave">Cerrar</button>
+</dialog>
+<dialog id="serie" aria-labelledby="serie-titulo">
+  <h2 id="serie-titulo"></h2>
+  <p id="serie-datos"></p>
+  <div id="serie-rutas" class="par" role="group" aria-label="Ruta de lectura" hidden></div>
+  <div id="serie-cuerpo"></div>
   <button data-cerrar class="suave">Cerrar</button>
 </dialog>
 </body>
